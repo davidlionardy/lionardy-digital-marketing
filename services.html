@@ -78,6 +78,7 @@
       border-radius: var(--r-2xl); padding: var(--sp-8);
       animation: panel-in .26s ease both;
     }
+    .svc-panel-inner .pricing-price { font-size: 1.9rem; }
     .svc-panel-note { font-size: 0.9rem; color: var(--text-500); line-height: 1.7; margin-bottom: var(--sp-6); max-width: 620px; }
     @keyframes panel-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .svc-panel-inner { animation: none; } }
@@ -196,7 +197,7 @@
               <div class="pricing-card">
                 <div class="pricing-name">Foundation</div>
                 <div class="pricing-desc">Perfect for startups needing a fast, professional online presence.</div>
-                <div class="pricing-price">Rp 12.000.000 <span>/ project</span></div>
+                <div class="pricing-price">Rp&nbsp;12.000.000 <span>/ project</span></div>
                 <a href="contact.html?plan=foundation" class="btn btn-ghost magnetic" style="width:100%;justify-content:center;">Get Started</a>
                 <div class="pricing-divider"></div>
                 <div class="pricing-features">
@@ -211,7 +212,7 @@
                 <div class="pop-badge">Most Popular</div>
                 <div class="pricing-name">Growth</div>
                 <div class="pricing-desc">For scaling businesses needing custom functionality and robust CMS.</div>
-                <div class="pricing-price">Rp 55.000.000 <span>/ project</span></div>
+                <div class="pricing-price">Rp&nbsp;55.000.000 <span>/ project</span></div>
                 <a href="contact.html?plan=growth" class="btn btn-primary magnetic" style="width:100%;justify-content:center;">Start the Conversation</a>
                 <div class="pricing-divider"></div>
                 <div class="pricing-features">
@@ -296,24 +297,56 @@
 
         <div class="svc-panel" id="panel-social" role="region" aria-labelledby="svc-social" hidden>
           <div class="svc-panel-inner">
-            <p class="svc-panel-note">One social media package, quoted per month. It covers social media management only.</p>
-          <div class="pricing-card" style="border-color:var(--accent);background:var(--bg-1);max-width:470px;">
-            <div class="pricing-name">Social Media Management</div>
-            <div class="pricing-desc">Monthly content and channel management for brands that need to show up consistently.</div>
-            <div class="pricing-price">Custom <span>/ month</span></div>
-            <a href="contact.html?plan=social" class="btn btn-ghost magnetic" style="width:100%;justify-content:center;">Talk to Us</a>
-            <div class="pricing-divider"></div>
-            <div class="pricing-features">
-              <div class="feature-item"><span class="feature-icon">✓</span> Monthly content plan mapped to your offers</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Content designed for Instagram, Facebook and Threads</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Scheduling and publishing handled by us</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Copywriting in Bahasa Indonesia and English</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Monthly performance recap</div>
-              <div class="feature-item"><span class="feature-icon">—</span> Paid ads and media budget, quoted separately</div>
-              <div class="feature-item"><span class="feature-icon">—</span> Photo and video shoots, quoted separately</div>
-              <div class="feature-item"><span class="feature-icon">—</span> Daily DM and comment replies, quoted separately</div>
+            <p class="svc-panel-note">Three social media packages, billed monthly. They cover social media management only; website packages are quoted separately, further up this page.</p>
+            <div class="pricing-grid">
+              <div class="pricing-card">
+                <div class="pricing-name">Essentials</div>
+                <div class="pricing-desc">For one brand that needs to show up consistently on the channels it already has.</div>
+                <div class="pricing-price">Rp&nbsp;3.300.000 <span>/ month</span></div>
+                <a href="contact.html?plan=social" class="btn btn-ghost magnetic" style="width:100%;justify-content:center;">Talk to Us</a>
+                <div class="pricing-divider"></div>
+                <div class="pricing-features">
+                  <div class="feature-item"><span class="feature-icon">✓</span> Monthly content plan mapped to your offers</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Designed feed and story content for Instagram, Facebook and Threads</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Captions and hashtags written per platform</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Copywriting in Bahasa Indonesia and English</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Scheduling and publishing handled by us</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Every post approved by you before it goes live</div>
+                </div>
+              </div>
+
+              <div class="pricing-card popular">
+                <div class="pop-badge">Most Popular</div>
+                <div class="pricing-name">Growth</div>
+                <div class="pricing-desc">For brands running promotions that need campaign work, not just a steady feed.</div>
+                <div class="pricing-price">Rp&nbsp;5.500.000 <span>/ month</span></div>
+                <a href="contact.html?plan=social" class="btn btn-primary magnetic" style="width:100%;justify-content:center;">Start the Conversation</a>
+                <div class="pricing-divider"></div>
+                <div class="pricing-features">
+                  <div class="feature-item"><span class="feature-icon">✓</span> Everything in Essentials</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Campaign concepts built around your monthly promos</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Short-form video edited from footage you supply</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Platform-specific hashtag and keyword research</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Monthly planning call with the team</div>
+                </div>
+              </div>
+
+              <div class="pricing-card">
+                <div class="pricing-name">Partner</div>
+                <div class="pricing-desc">For companies running more than one channel or more than one brand voice.</div>
+                <div class="pricing-price">Rp&nbsp;8.500.000 <span>/ month</span></div>
+                <a href="contact.html?plan=social" class="btn btn-ghost magnetic" style="width:100%;justify-content:center;">Talk to Sales</a>
+                <div class="pricing-divider"></div>
+                <div class="pricing-features">
+                  <div class="feature-item"><span class="feature-icon">✓</span> Everything in Growth</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> A second channel set, such as LinkedIn or TikTok</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> A written social voice guide your team can follow</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Quarterly strategy refresh with a competitor review</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> A named content lead and priority turnaround</div>
+                </div>
+              </div>
             </div>
-          </div>
+            <p class="svc-panel-note" style="margin:var(--sp-6) 0 0;">Not included in any tier: paid ads and media budget, photo and video shoots, and daily DM and comment replies. Each of those is quoted separately as an add-on.</p>
           </div>
         </div>
       </div>
