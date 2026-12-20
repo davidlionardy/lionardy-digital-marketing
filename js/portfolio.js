@@ -44,6 +44,18 @@
       color: '#c2185b',
     },
     {
+      id: 14, category: 'web',
+      title: 'HKW Consultant',
+      client: 'CV. HKW Tax Consultant — Jakarta',
+      year: '2023',
+      desc: 'Company profile site for an Indonesian tax and business-services consultancy. Tax, accounting and payroll outsourcing are set out as three separate service paths, backed by an About page covering the firm\'s tax compliance, individual and corporate tax work, and a tax-news section on SPT filing, EFIN registration and customs exchange rates for clients who look the firm up before they call.',
+      result: 'Company profile with three service paths and a tax-news section',
+      resultKind: 'delivered',
+      tags: ['Company Profile', 'WordPress', 'Service Pages', 'Tax News'],
+      image: 'img/hkw.jpg',
+      color: '#c9a227',
+    },
+    {
       id: 3, category: 'web',
       title: 'Senja Lifestyle',
       client: 'Senja E-Commerce',
