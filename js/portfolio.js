@@ -8,6 +8,42 @@
   /* Real agency case study data */
   const projects = [
     {
+      id: 11, category: 'web',
+      title: 'Revaz Aluminium Systems',
+      client: 'Revaz — Jakarta',
+      year: '2026',
+      desc: 'Marketing site and product catalogue for a Jakarta aluminium systems brand. Windows, doors and curtain-wall ranges are laid out as performance systems with the specs that matter to architects, and a space calculator turns a visitor\'s own measurements into an enquiry the sales team can quote from. Project gallery, articles and WhatsApp-first contact paths run through the whole site.',
+      result: 'Product catalogue, space calculator and enquiry flow',
+      resultKind: 'delivered',
+      tags: ['Web Design', 'Product Catalogue', 'Space Calculator', 'WhatsApp CTA'],
+      image: 'img/revaz.jpg',
+      color: '#8fa31e',
+    },
+    {
+      id: 12, category: 'web',
+      title: 'Loyal2Nature',
+      client: 'Loyal2Nature — organic beauty',
+      year: '2026',
+      desc: 'Online store for an organic beauty and skincare brand. Category browsing for nail care, facial, eyelash, makeup and massage, a searchable product catalogue with pricing and stock, and WhatsApp ordering for customers who would rather ask before they buy.',
+      result: 'Online store with category catalogue and WhatsApp ordering',
+      resultKind: 'delivered',
+      tags: ['E-Commerce', 'Product Catalogue', 'WordPress', 'WhatsApp Ordering'],
+      image: 'img/loyal2nature.jpg',
+      color: '#b08968',
+    },
+    {
+      id: 13, category: 'web',
+      title: 'ESSE1998',
+      client: 'PT. Essence Cantika Indonesia',
+      year: '2026',
+      desc: 'Bilingual corporate site for a natural cosmeceutical manufacturer. Custom formulation, contract manufacturing and private label are set out as three separate service paths for brands shopping for a manufacturing partner, with certifications, a product catalogue, resources and location pages behind them.',
+      result: 'Bilingual corporate site with three service paths',
+      resultKind: 'delivered',
+      tags: ['Corporate Site', 'Bilingual ID/EN', 'Certifications', 'Product Catalogue'],
+      image: 'img/esse1998.jpg',
+      color: '#c2185b',
+    },
+    {
       id: 3, category: 'web',
       title: 'Senja Lifestyle',
       client: 'Senja E-Commerce',
@@ -178,7 +214,7 @@
       </div>
       <div class="modal-content">
         <div class="modal-result-badge">
-          <span class="result-icon">🏆</span>
+          <span class="result-icon">${p.resultKind === 'delivered' ? '📦' : '🏆'}</span>
           <span>${p.result}</span>
         </div>
         <p class="modal-desc">${p.desc}</p>

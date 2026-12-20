@@ -66,7 +66,7 @@
     
     /* ── PRICING ── */
     .pricing-section { background: var(--bg-0); border-top: 1px solid var(--border-100); }
-    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-6); margin-top: var(--sp-10); align-items: stretch; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--sp-6); margin-top: var(--sp-10); align-items: stretch; }
     .pricing-card {
       background: var(--bg-0); border: 1px solid var(--border-100); border-radius: var(--r-2xl);
       padding: var(--sp-8) var(--sp-6); display: flex; flex-direction: column;
@@ -132,8 +132,8 @@
     <header class="services-hero">
       <div class="container">
         <div class="label-chip reveal"><span class="dot"></span> Capabilities</div>
-        <h1 class="reveal d1">What we do best.</h1>
-        <p class="reveal d2">Full-stack digital solutions tailored for ambitious brands. From initial strategy and design through to development and growth marketing.</p>
+        <h1 class="reveal d1">What we build,<br>and what it does.</h1>
+        <p class="reveal d2">Websites, e-commerce, brand systems and social media management, built as one system so the site, the brand and the channels all pull in the same direction.</p>
       </div>
     </header>
 
@@ -144,7 +144,7 @@
           <div class="svc-content">
             <div class="svc-icon">💻</div>
             <h2>Web Development</h2>
-            <p>We build extremely fast, scalable, and secure web applications. From corporate marketing sites to complex headless e-commerce builds, our engineering team ensures pixel-perfect execution that ranks high and loads in milliseconds.</p>
+            <p>We build the site, the catalogue and the checkout. Corporate marketing sites, product catalogues with search and filtering, and e-commerce that works with the payment and shipping providers you already use. Every build ships with analytics and a CMS your own team can edit without calling us.</p>
             <div class="svc-tags">
               <span>Next.js</span><span>React</span><span>Webflow</span><span>Headless CMS</span>
             </div>
@@ -164,7 +164,7 @@
           <div class="svc-content">
             <div class="svc-icon">✨</div>
             <h2>UI/UX Design</h2>
-            <p>Award-winning interfaces driven by human factors. We run intensive discovery sprints to chart user journeys, create intuitive wireframes, and design high-fidelity components that reduce friction and skyrocket conversions.</p>
+            <p>We design the path a visitor takes from landing to enquiry. Wireframes first, then a component library your developer can build from, tested on a real phone before anything ships. If a step does not move someone closer to contacting you, it gets cut.</p>
             <div class="svc-tags">
               <span>Figma</span><span>Prototyping</span><span>Design Systems</span><span>A/B Testing</span>
             </div>
@@ -176,7 +176,7 @@
           <div class="svc-content">
             <div class="svc-icon">✦</div>
             <h2>Brand Identity</h2>
-            <p>More than just a logo. We create comprehensive scaling systems — from typography and color theory to tone of voice and brand architecture. We ensure your business is perceived exactly how you intend it to be.</p>
+            <p>More than a logo. Typography, colour, tone of voice and the rules that keep them consistent across the site, the deck and the feed. You get a brand guide your team can hand to any designer or printer.</p>
             <div class="svc-tags">
               <span>Logo Design</span><span>Brand Guides</span><span>Motion Identity</span>
             </div>
@@ -184,6 +184,22 @@
           <div class="svc-visual">
             <div class="svc-visual-bg"></div>
             👁️
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="svc-row reveal" id="social">
+          <div class="svc-visual">
+            <div class="svc-visual-bg"></div>
+            📱
+          </div>
+          <div class="svc-content">
+            <div class="svc-icon">📱</div>
+            <h2>Social Media Management</h2>
+            <p>We run the channels, not just the calendar. Content planning, design and publishing for Instagram, Facebook and Threads, written in the voice your brand already has and tied to whatever you are selling that month. You get a monthly plan, the posts designed and published for you, and a recap of what performed. Paid ads and media budget, photo and video shoots, and daily DM and comment replies sit outside this service and are quoted separately.</p>
+            <div class="svc-tags">
+              <span>Instagram</span><span>Facebook</span><span>Threads</span><span>Content Design</span>
+            </div>
           </div>
         </div>
       </div>
@@ -276,6 +292,24 @@
               <div class="feature-item"><span class="feature-icon">✓</span> E-Commerce &amp; Payment Systems</div>
               <div class="feature-item"><span class="feature-icon">✓</span> Multi-Lingual &amp; Localization</div>
               <div class="feature-item"><span class="feature-icon">✓</span> Monthly Retainer &amp; SLA</div>
+            </div>
+          </div>
+
+          <div class="pricing-card reveal d4">
+            <div class="pricing-name">Social Media Management</div>
+            <div class="pricing-desc">Monthly content and channel management for brands that need to show up consistently.</div>
+            <div class="pricing-price">Custom <span>/ month</span></div>
+            <a href="contact.html?plan=social" class="btn btn-ghost magnetic" style="width:100%;justify-content:center;">Talk to Us</a>
+            <div class="pricing-divider"></div>
+            <div class="pricing-features">
+              <div class="feature-item"><span class="feature-icon">✓</span> Monthly content plan mapped to your offers</div>
+              <div class="feature-item"><span class="feature-icon">✓</span> Content designed for Instagram, Facebook and Threads</div>
+              <div class="feature-item"><span class="feature-icon">✓</span> Scheduling and publishing handled by us</div>
+              <div class="feature-item"><span class="feature-icon">✓</span> Copywriting in Bahasa Indonesia and English</div>
+              <div class="feature-item"><span class="feature-icon">✓</span> Monthly performance recap</div>
+              <div class="feature-item"><span class="feature-icon">—</span> Paid ads and media budget, quoted separately</div>
+              <div class="feature-item"><span class="feature-icon">—</span> Photo and video shoots, quoted separately</div>
+              <div class="feature-item"><span class="feature-icon">—</span> Daily DM and comment replies, quoted separately</div>
             </div>
           </div>
         </div>
