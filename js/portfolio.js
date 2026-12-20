@@ -128,7 +128,7 @@
       desc: 'Integrated digital solution for an automotive service leader. We managed end-to-end website development and performance marketing campaigns, driving a massive increase in service appointment bookings through hyper-targeted localized ads.',
       result: '180% growth in online service bookings',
       tags: ['Website', 'Performance Ads', 'Lead Generation'],
-      image: 'img/bquik.png',
+      image: 'img/bquik.jpg',
       color: '#f59e0b',
     },
   ];
