@@ -309,7 +309,7 @@ section { padding: var(--section-py) 0; position: relative; }
   font-size: clamp(2rem, 7vw, 3.5rem);
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: var(--border-200);
+  color: var(--text-900);
   transition: color var(--t-fast);
   line-height: 1.1;
 }

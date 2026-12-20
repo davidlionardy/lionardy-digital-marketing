@@ -7,6 +7,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact — Lionardy Digital Marketing</title>
   <meta name="description" content="Start your project with Lionardy Digital Marketing. Based in Jakarta, serving Southeast Asia and beyond." />
+  <link rel="canonical" href="https://digitalmarketing.lionardy.com/contact" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lionardy Digital Marketing" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Contact — Lionardy Digital Marketing" />
+  <meta property="og:description" content="Start your project with Lionardy Digital Marketing. Based in Jakarta, serving Southeast Asia and beyond." />
+  <meta property="og:url" content="https://digitalmarketing.lionardy.com/contact" />
+  <meta property="og:image" content="https://digitalmarketing.lionardy.com/img/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lionardy Digital Marketing" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact — Lionardy Digital Marketing" />
+  <meta name="twitter:description" content="Start your project with Lionardy Digital Marketing. Based in Jakarta, serving Southeast Asia and beyond." />
+  <meta name="twitter:image" content="https://digitalmarketing.lionardy.com/img/og-image.png" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/animations.css" />
   <style>
@@ -103,6 +119,9 @@
       margin-top: 12px; transition: all var(--t-med);
     }
     .form-submit:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(90,138,0,0.25); }
+    .form-error { display: none; margin-top: 16px; padding: 14px 16px; border-radius: var(--r-md); background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 0.85rem; line-height: 1.6; text-align: center; }
+    .form-error a { color: #991b1b; font-weight: 700; text-decoration: underline; }
+    .form-submit[disabled] { opacity: 0.6; cursor: progress; }
     .form-legal { font-size: 0.75rem; color: var(--text-300); text-align: center; margin-top: 16px; line-height: 1.6; }
     .form-legal a { color: var(--accent); font-weight: 500; }
     .form-success { display: none; text-align: center; padding: var(--sp-8) 0; }
@@ -206,7 +225,7 @@
               <p>Fill in the details below — the more you share, the better we can help.</p>
             </div>
 
-            <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form" novalidate>
+            <form name="contact" method="POST" action="/contact.html" data-netlify="true" netlify-honeypot="bot-field" id="contact-form" novalidate>
               <input type="hidden" name="form-name" value="contact" />
               <p style="display:none"><label>Leave blank: <input name="bot-field" /></label></p>
 
@@ -254,6 +273,10 @@
               </button>
               <p class="form-legal">By submitting, you agree to our <a href="#">Privacy Policy</a>. No spam, ever.</p>
             </form>
+
+            <p class="form-error" id="form-error" role="alert">
+              Your message could not be sent. Please email <a href="mailto:david@lionardy.com">david@lionardy.com</a> or WhatsApp <a href="tel:+6285716712840">+62 857 1671 2840</a> and we will reply right away.
+            </p>
 
             <div class="form-success" id="form-success">
               <div class="success-icon">🎉</div>
@@ -336,13 +359,30 @@
         if (plan === 'enterprise') { bdg.value = '100jt-plus'; svc.value = 'web-development'; }
       }
 
+      const formError = document.getElementById('form-error');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const submitLabel = submitBtn ? submitBtn.innerHTML : '';
+
       form.addEventListener('submit', async e => {
         e.preventDefault();
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        if (formError) formError.style.display = 'none';
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
         try {
-          await fetch('/', { method: 'POST', body: new FormData(form) });
-        } catch {}
-        form.style.display = 'none';
-        if (success) success.style.display = 'block';
+          const body = new URLSearchParams(new FormData(form)).toString();
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          form.style.display = 'none';
+          if (success) success.style.display = 'block';
+          if (success) success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (err) {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = submitLabel; }
+          if (formError) formError.style.display = 'block';
+        }
       });
     }
   </script>
