@@ -55,6 +55,33 @@
     .svc-tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
     .svc-tags span { display: inline-block; padding: 6px 14px; background: var(--bg-0); border: 1px solid var(--border-100); border-radius: var(--r-full); font-size: 0.75rem; font-weight: 600; color: var(--text-700); letter-spacing: 0.05em; }
 
+    /* ── SERVICE PACKAGE PANELS ── */
+    .svc-section { padding-bottom: var(--sp-16); }
+    .svc-toggle {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: var(--sp-6); padding: 12px 22px;
+      border-radius: var(--r-full); border: 1px solid var(--border-200);
+      background: var(--bg-0); color: var(--text-900);
+      font-family: inherit; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; transition: all var(--t-fast);
+    }
+    .svc-toggle:hover { border-color: var(--accent); color: var(--accent-btn); box-shadow: var(--shadow-xs); }
+    .svc-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .svc-toggle-icon { font-size: 1.1rem; line-height: 1; transition: transform var(--t-fast); }
+    .svc-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent-btn); }
+    .svc-toggle[aria-expanded="true"] .svc-toggle-icon { transform: rotate(45deg); }
+
+    .svc-panel { margin: calc(var(--sp-6) * -1 + var(--sp-2)) 0 var(--sp-6); }
+    .svc-panel[hidden] { display: none; }
+    .svc-panel-inner {
+      background: var(--bg-1); border: 1px solid var(--border-100);
+      border-radius: var(--r-2xl); padding: var(--sp-8);
+      animation: panel-in .26s ease both;
+    }
+    .svc-panel-note { font-size: 0.9rem; color: var(--text-500); line-height: 1.7; margin-bottom: var(--sp-6); max-width: 620px; }
+    @keyframes panel-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .svc-panel-inner { animation: none; } }
+
     /* ── PROCESS ── */
     .process-section { background: var(--bg-1); border-top: 1px solid var(--border-100); }
     .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-3); margin-top: var(--sp-8); }
@@ -65,7 +92,6 @@
     .process-step p { font-size: 0.85rem; color: var(--text-500); line-height: 1.6; }
     
     /* ── PRICING ── */
-    .pricing-section { background: var(--bg-0); border-top: 1px solid var(--border-100); }
     .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-6); margin-top: var(--sp-10); align-items: stretch; }
     .pricing-card {
       background: var(--bg-0); border: 1px solid var(--border-100); border-radius: var(--r-2xl);
@@ -97,6 +123,7 @@
     @media (max-width: 640px) {
       .process-grid { grid-template-columns: 1fr; }
       .pricing-grid { grid-template-columns: 1fr; }
+      .svc-panel-inner { padding: var(--sp-6); }
     }
   </style>
 </head>
@@ -143,15 +170,72 @@
         <div class="svc-row reveal">
           <div class="svc-content">
             <div class="svc-icon">💻</div>
-            <h2>Web Development</h2>
+            <h2 id="svc-web">Web Development</h2>
             <p>We build the site, the catalogue and the checkout. Corporate marketing sites, product catalogues with search and filtering, and e-commerce that works with the payment and shipping providers you already use. Every build ships with analytics and a CMS your own team can edit without calling us.</p>
             <div class="svc-tags">
               <span>Next.js</span><span>React</span><span>Webflow</span><span>Headless CMS</span>
             </div>
+            <button class="svc-toggle" type="button" aria-expanded="false" aria-controls="panel-web"
+                    data-label-closed="View website packages" data-label-open="Hide website packages">
+              <span class="svc-toggle-label">View website packages</span>
+              <span class="svc-toggle-icon" aria-hidden="true">+</span>
+            </button>
           </div>
           <div class="svc-visual">
             <div class="svc-visual-bg"></div>
             ⚛️
+          </div>
+        </div>
+
+        <div class="svc-panel" id="panel-web" role="region" aria-labelledby="svc-web" hidden>
+          <div class="svc-panel-inner">
+            <p class="svc-panel-note">Three website packages, priced per project. Branding, e-commerce builds and social media management are scoped and quoted separately.</p>
+            <div class="pricing-grid">
+              <div class="pricing-card">
+                <div class="pricing-name">Foundation</div>
+                <div class="pricing-desc">Perfect for startups needing a fast, professional online presence.</div>
+                <div class="pricing-price">Rp 12.000.000 <span>/ project</span></div>
+                <a href="contact.html?plan=foundation" class="btn btn-ghost magnetic" style="width:100%;justify-content:center;">Get Started</a>
+                <div class="pricing-divider"></div>
+                <div class="pricing-features">
+                  <div class="feature-item"><span class="feature-icon">✓</span> Custom UI/UX Design (Up to 5 Pages)</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Responsive Webflow Development</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Basic On-Page SEO setup</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> 2 Rounds of Revisions</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> 1-Week Delivery</div>
+                </div>
+              </div>
+              <div class="pricing-card popular">
+                <div class="pop-badge">Most Popular</div>
+                <div class="pricing-name">Growth</div>
+                <div class="pricing-desc">For scaling businesses needing custom functionality and robust CMS.</div>
+                <div class="pricing-price">Rp 55.000.000 <span>/ project</span></div>
+                <a href="contact.html?plan=growth" class="btn btn-primary magnetic" style="width:100%;justify-content:center;">Start the Conversation</a>
+                <div class="pricing-divider"></div>
+                <div class="pricing-features">
+                  <div class="feature-item"><span class="feature-icon">✓</span> Unlimited Design Pages</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Custom React/Next.js Architecture</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Headless CMS Integration</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Advanced Animations &amp; Interactions</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Strategy &amp; Copywriting Assistance</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Priority End-to-End Support</div>
+                </div>
+              </div>
+              <div class="pricing-card">
+                <div class="pricing-name">Enterprise</div>
+                <div class="pricing-desc">For large organizations requiring SLA, security, and dedicated teams.</div>
+                <div class="pricing-price">Custom</div>
+                <a href="contact.html?plan=enterprise" class="btn btn-ghost magnetic" style="width:100%;justify-content:center;">Talk to Sales</a>
+                <div class="pricing-divider"></div>
+                <div class="pricing-features">
+                  <div class="feature-item"><span class="feature-icon">✓</span> Dedicated Agency Team</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Custom API &amp; Backend Integrations</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> E-Commerce &amp; Payment Systems</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Multi-Lingual &amp; Localization</div>
+                  <div class="feature-item"><span class="feature-icon">✓</span> Monthly Retainer &amp; SLA</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -195,17 +279,23 @@
           </div>
           <div class="svc-content">
             <div class="svc-icon">📱</div>
-            <h2>Social Media Management</h2>
+            <h2 id="svc-social">Social Media Management</h2>
             <p>We run the channels, not just the calendar. Content planning, design and publishing for Instagram, Facebook and Threads, written in the voice your brand already has and tied to whatever you are selling that month. You get a monthly plan, the posts designed and published for you, and a recap of what performed. Paid ads and media budget, photo and video shoots, and daily DM and comment replies sit outside this service and are quoted separately.</p>
             <div class="svc-tags">
               <span>Instagram</span><span>Facebook</span><span>Threads</span><span>Content Design</span>
             </div>
+            <button class="svc-toggle" type="button" aria-expanded="false" aria-controls="panel-social"
+                    data-label-closed="View social media package" data-label-open="Hide social media package">
+              <span class="svc-toggle-label">View social media package</span>
+              <span class="svc-toggle-icon" aria-hidden="true">+</span>
+            </button>
           </div>
         </div>
 
-        <div class="smm-package reveal d4" id="social-package" style="max-width:470px;margin:var(--sp-10) auto 0;">
-          <div class="label-chip" style="margin:0 auto var(--sp-4);"><span class="dot"></span> Social Media Package — quoted separately</div>
-          <div class="pricing-card" style="border-color:var(--accent);background:var(--bg-1);">
+        <div class="svc-panel" id="panel-social" role="region" aria-labelledby="svc-social" hidden>
+          <div class="svc-panel-inner">
+            <p class="svc-panel-note">One social media package, quoted per month. It covers social media management only.</p>
+          <div class="pricing-card" style="border-color:var(--accent);background:var(--bg-1);max-width:470px;">
             <div class="pricing-name">Social Media Management</div>
             <div class="pricing-desc">Monthly content and channel management for brands that need to show up consistently.</div>
             <div class="pricing-price">Custom <span>/ month</span></div>
@@ -222,7 +312,7 @@
               <div class="feature-item"><span class="feature-icon">—</span> Daily DM and comment replies, quoted separately</div>
             </div>
           </div>
-          <p style="text-align:center;color:var(--text-500);font-size:0.82rem;line-height:1.6;margin-top:var(--sp-4);">This package is for social media management only. Website packages are quoted separately, further down this page.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -262,64 +352,6 @@
       </div>
     </section>
 
-    <!-- PRICING -->
-    <section class="pricing-section">
-      <div class="container">
-        <div class="label-chip reveal"><span class="dot"></span> Website Packages</div>
-        <h2 class="reveal d1" style="text-align:center;">Website Pricing</h2>
-        <p class="reveal d2" style="text-align:center; max-width: 620px; margin: var(--sp-3) auto 0; color:var(--text-500);">These three packages cover website design and development only. Branding, e-commerce builds and social media management are scoped and quoted separately.</p>
-        
-        <div class="pricing-grid">
-          <div class="pricing-card reveal d1">
-            <div class="pricing-name">Foundation</div>
-            <div class="pricing-desc">Perfect for startups needing a fast, professional online presence.</div>
-            <div class="pricing-price">Rp 12.000.000 <span>/ project</span></div>
-            <a href="contact.html?plan=foundation" class="btn btn-ghost magnetic" style="width:100%;justify-content:center;">Get Started</a>
-            <div class="pricing-divider"></div>
-            <div class="pricing-features">
-              <div class="feature-item"><span class="feature-icon">✓</span> Custom UI/UX Design (Up to 5 Pages)</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Responsive Webflow Development</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Basic On-Page SEO setup</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> 2 Rounds of Revisions</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> 1-Week Delivery</div>
-            </div>
-          </div>
-          
-          <div class="pricing-card popular reveal d2">
-            <div class="pop-badge">Most Popular</div>
-            <div class="pricing-name">Growth</div>
-            <div class="pricing-desc">For scaling businesses needing custom functionality and robust CMS.</div>
-            <div class="pricing-price">Rp 55.000.000 <span>/ project</span></div>
-            <a href="contact.html?plan=growth" class="btn btn-primary magnetic" style="width:100%;justify-content:center;">Start the Conversation</a>
-            <div class="pricing-divider"></div>
-            <div class="pricing-features">
-              <div class="feature-item"><span class="feature-icon">✓</span> Unlimited Design Pages</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Custom React/Next.js Architecture</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Headless CMS Integration</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Advanced Animations &amp; Interactions</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Strategy &amp; Copywriting Assistance</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Priority End-to-End Support</div>
-            </div>
-          </div>
-          
-          <div class="pricing-card reveal d3">
-            <div class="pricing-name">Enterprise</div>
-            <div class="pricing-desc">For large organizations requiring SLA, security, and dedicated teams.</div>
-            <div class="pricing-price">Custom</div>
-            <a href="contact.html?plan=enterprise" class="btn btn-ghost magnetic" style="width:100%;justify-content:center;">Talk to Sales</a>
-            <div class="pricing-divider"></div>
-            <div class="pricing-features">
-              <div class="feature-item"><span class="feature-icon">✓</span> Dedicated Agency Team</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Custom API &amp; Backend Integrations</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> E-Commerce &amp; Payment Systems</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Multi-Lingual &amp; Localization</div>
-              <div class="feature-item"><span class="feature-icon">✓</span> Monthly Retainer &amp; SLA</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -347,5 +379,33 @@
     </div>
   </footer>
   <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var toggles = Array.prototype.slice.call(document.querySelectorAll('.svc-toggle'));
+      if (!toggles.length) return;
+
+      function setState(btn, open) {
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        var label = btn.querySelector('.svc-toggle-label');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (label) label.textContent = open ? btn.dataset.labelOpen : btn.dataset.labelClosed;
+        if (panel) panel.hidden = !open;
+      }
+
+      toggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isOpen = btn.getAttribute('aria-expanded') === 'true';
+          toggles.forEach(function (other) { if (other !== btn) setState(other, false); });
+          setState(btn, !isOpen);
+          if (!isOpen) {
+            var panel = document.getElementById(btn.getAttribute('aria-controls'));
+            if (panel && window.matchMedia('(max-width: 900px)').matches && panel.scrollIntoView) {
+              panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
