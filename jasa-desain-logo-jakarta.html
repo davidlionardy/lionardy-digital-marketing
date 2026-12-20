@@ -58,7 +58,7 @@
     .sp-pack li { font-size: 0.9375rem; color: var(--text-500); line-height: 1.6; padding-left: 22px; position: relative; }
     .sp-pack li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
     .sp-pack .note { font-size: 0.8125rem; color: var(--text-300); line-height: 1.6; }
-    .sp-works { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+    .sp-works { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-4); }
     .sp-work { border: 1px solid var(--border-100); border-radius: var(--r-lg); overflow: hidden; background: var(--bg-0); }
     .sp-work img { width: 100%; height: 190px; object-fit: cover; display: block; }
     .sp-work div { padding: var(--sp-4); }
@@ -266,10 +266,6 @@
         <h2 class="reveal">Contoh pekerjaan</h2>
         <p class="sub reveal">Dua identitas yang kami kerjakan beserta penerapannya.</p>
         <div class="sp-works">
-          <div class="sp-work reveal">
-            <img src="img/snowandbelle.png" alt="SnowandBelle" loading="lazy" decoding="async">
-            <div><h3>SnowandBelle, 2022</h3><p>Identitas visual dan situs untuk butik artisan: logo, arah visual, dan pengalaman web yang dipakai untuk menempatkan brand di segmen premium.</p></div>
-          </div>
           <div class="sp-work reveal">
             <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800" alt="Ruang Arsitektur" loading="lazy" decoding="async">
             <div><h3>Ruang Arsitektur, 2023</h3><p>Sistem identitas untuk studio arsitektur di Jakarta: logo, panduan brand, material cetak, dan penerapannya di situs.</p></div>

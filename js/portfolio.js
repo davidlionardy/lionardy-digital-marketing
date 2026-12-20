@@ -56,17 +56,6 @@
       color: '#c9a227',
     },
     {
-      id: 4, category: 'web',
-      title: 'SnowandBelle',
-      client: 'SnowandBelle Boutique',
-      year: '2022',
-      desc: 'Complete web design and brand identity system for SnowandBelle, an artisan boutique. We delivered a high-end digital experience and a visual story that attracts premium clientele.',
-      result: 'Premium brand positioning & seamless web experience',
-      tags: ['Web Design', 'Brand Strategy', 'Logo Design', 'Figma'],
-      image: 'img/snowandbelle.png',
-      color: '#f59e0b',
-    },
-    {
       id: 6, category: 'branding',
       title: 'Ruang Arsitektur',
       client: 'Ruang Architecture Studio',
@@ -98,17 +87,6 @@
       tags: ['Web Development', 'Fintech UI', 'Corporate Branding'],
       image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800',
       color: '#21bda1',
-    },
-    {
-      id: 10, category: 'web',
-      title: 'BQuik Indonesia',
-      client: 'BQuik Indonesia',
-      year: '2023',
-      desc: 'Integrated digital solution for an automotive service network. End-to-end website development plus performance marketing: an outlet finder, a service booking form and promo pages, with localised search and display ads pointed at that booking form.',
-      result: 'Outlet finder, service booking form and localised ad campaigns',
-      tags: ['Website', 'Performance Ads', 'Lead Generation'],
-      image: 'img/bquik.jpg',
-      color: '#f59e0b',
     },
   ];
 

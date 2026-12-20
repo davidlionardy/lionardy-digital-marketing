@@ -58,7 +58,7 @@
     .sp-pack li { font-size: 0.9375rem; color: var(--text-500); line-height: 1.6; padding-left: 22px; position: relative; }
     .sp-pack li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
     .sp-pack .note { font-size: 0.8125rem; color: var(--text-300); line-height: 1.6; }
-    .sp-works { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+    .sp-works { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-4); }
     .sp-work { border: 1px solid var(--border-100); border-radius: var(--r-lg); overflow: hidden; background: var(--bg-0); }
     .sp-work img { width: 100%; height: 190px; object-fit: cover; display: block; }
     .sp-work div { padding: var(--sp-4); }
@@ -263,15 +263,11 @@
     <section class="sp-sec">
       <div class="container">
         <h2 class="reveal">Contoh pekerjaan</h2>
-        <p class="sub reveal">Tiga proyek di mana alur dan struktur halaman menentukan hasilnya.</p>
+        <p class="sub reveal">Dua proyek di mana alur dan struktur halaman menentukan hasilnya.</p>
         <div class="sp-works">
           <div class="sp-work reveal">
             <img src="img/revaz.jpg" alt="Revaz Aluminium Systems" loading="lazy" decoding="async">
             <div><h3>Revaz Aluminium Systems, 2026</h3><p>Kalkulator ruang yang mengubah ukuran dari pengunjung menjadi permintaan penawaran, dengan alur kontak WhatsApp yang konsisten di seluruh halaman.</p></div>
-          </div>
-          <div class="sp-work reveal">
-            <img src="img/bquik.jpg" alt="BQuik Indonesia" loading="lazy" decoding="async">
-            <div><h3>BQuik Indonesia, 2023</h3><p>Pencari outlet dan form booking servis untuk jaringan layanan otomotif, dirancang supaya pengunjung bisa sampai ke form dalam beberapa langkah.</p></div>
           </div>
           <div class="sp-work reveal">
             <img src="img/hkw.jpg" alt="HKW Consultant" loading="lazy" decoding="async">
