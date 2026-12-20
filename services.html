@@ -79,6 +79,18 @@
       animation: panel-in .26s ease both;
     }
     .svc-panel-inner .pricing-price { font-size: 1.9rem; }
+    .tier-volume {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: var(--r-full);
+      background: var(--accent-light); color: var(--accent-btn);
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: var(--sp-3);
+    }
+    .tier-volume.pending {
+      background: transparent; border: 1px dashed var(--border-200);
+      color: var(--text-500); font-weight: 700; text-transform: none;
+      letter-spacing: 0; font-size: 0.75rem;
+    }
     .svc-panel-note { font-size: 0.9rem; color: var(--text-500); line-height: 1.7; margin-bottom: var(--sp-6); max-width: 620px; }
     @keyframes panel-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .svc-panel-inner { animation: none; } }
@@ -301,6 +313,7 @@
             <div class="pricing-grid">
               <div class="pricing-card">
                 <div class="pricing-name">Essentials</div>
+                <div class="tier-volume">1 post per week</div>
                 <div class="pricing-desc">For one brand that needs to show up consistently on the channels it already has.</div>
                 <div class="pricing-price">Rp&nbsp;3.300.000 <span>/ month</span></div>
                 <a href="contact.html?plan=social" class="btn btn-ghost magnetic" style="width:100%;justify-content:center;">Talk to Us</a>
@@ -318,6 +331,7 @@
               <div class="pricing-card popular">
                 <div class="pop-badge">Most Popular</div>
                 <div class="pricing-name">Momentum</div>
+                <div class="tier-volume pending">Posts per week: to be confirmed</div>
                 <div class="pricing-desc">For brands running promotions that need campaign work, not just a steady feed.</div>
                 <div class="pricing-price">Rp&nbsp;5.500.000 <span>/ month</span></div>
                 <a href="contact.html?plan=social" class="btn btn-primary magnetic" style="width:100%;justify-content:center;">Start the Conversation</a>
@@ -333,6 +347,7 @@
 
               <div class="pricing-card">
                 <div class="pricing-name">Partner</div>
+                <div class="tier-volume pending">Posts per week: to be confirmed</div>
                 <div class="pricing-desc">For companies running more than one channel or more than one brand voice.</div>
                 <div class="pricing-price">Rp&nbsp;8.500.000 <span>/ month</span></div>
                 <a href="contact.html?plan=social" class="btn btn-ghost magnetic" style="width:100%;justify-content:center;">Talk to Sales</a>
