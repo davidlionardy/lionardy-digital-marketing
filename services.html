@@ -118,6 +118,8 @@
       .svc-row { grid-template-columns: 1fr; gap: var(--sp-6); padding: var(--sp-6) 0; }
       .svc-content { padding-right: 0; }
       .svc-row:nth-child(even) .svc-visual { grid-row: 1; }
+      /* rows that open a package: keep the button directly above its panel */
+      .svc-row:has(.svc-toggle) .svc-visual { order: -1; }
       .svc-visual { height: 320px; }
     }
     @media (max-width: 640px) {
