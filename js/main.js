@@ -114,6 +114,9 @@
   }
   const counterEls = qsa('[data-target]');
   if (counterEls.length) {
+    /* Markup carries the final figure so crawlers and link previews read it.
+       Reset to 0 here (before first paint) so the count-up still plays. */
+    counterEls.forEach(el => { el.textContent = '0' + (el.getAttribute('data-suffix') || ''); });
     const cObs = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) { runCounter(e.target); cObs.unobserve(e.target); } });
     }, { threshold: 0.5 });
