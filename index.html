@@ -196,6 +196,145 @@
       .hero-scroll { display: none; }
     }
 
+    /* ── HERO INTERACTIVE VISUAL ── */
+    .hero-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      column-gap: var(--sp-8);
+      align-items: center;
+    }
+    .hero-eyebrow, .hero-title { grid-column: 1; }
+    .hero-bottom { grid-column: 1 / -1; }
+    .hero-visual { grid-column: 2; grid-row: 1 / span 2; }
+
+    .hv-stage {
+      --rx: 0deg; --ry: 0deg; --mx: 0px; --my: 0px; --gx: 50%; --gy: 50%; --grow: 1;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.25s var(--ease-out);
+      padding: 26px 0 30px;
+    }
+    .hv-float { animation: hvFloat 8s ease-in-out infinite; transform-style: preserve-3d; }
+    @keyframes hvFloat {
+      0%, 100% { transform: translateY(-7px); }
+      50%      { transform: translateY(7px); }
+    }
+
+    .hv-card {
+      position: relative;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid var(--border-100);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transform: translateZ(0);
+      transition: box-shadow var(--t-med), border-color var(--t-med);
+    }
+    .hv-stage:hover .hv-card { box-shadow: var(--shadow-xl); border-color: var(--border-200); }
+    .hv-glow {
+      position: absolute; inset: 0; pointer-events: none; z-index: 3;
+      background: radial-gradient(220px circle at var(--gx) var(--gy), rgba(99,102,241,0.16), rgba(99,102,241,0) 70%);
+      opacity: 0; transition: opacity var(--t-med);
+    }
+    .hv-stage:hover .hv-glow { opacity: 1; }
+
+    .hv-bar {
+      display: flex; align-items: center; gap: 6px;
+      padding: 11px 14px; border-bottom: 1px solid var(--border-100);
+      background: var(--bg-1);
+    }
+    .hv-dot { width: 8px; height: 8px; border-radius: 50%; background: #dfe3ea; }
+    .hv-url {
+      margin-left: 10px; font-size: 0.62rem; font-weight: 600; color: var(--text-300);
+      letter-spacing: 0.02em; background: #fff; border: 1px solid var(--border-100);
+      border-radius: var(--r-full); padding: 3px 12px;
+    }
+    .hv-body { padding: 18px 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .hv-nav { display: flex; align-items: center; gap: 7px; padding-bottom: 14px; border-bottom: 1px solid var(--border-100); }
+    .hv-brand { width: 16px; height: 16px; border-radius: 5px; background: linear-gradient(135deg, var(--accent), #a5b4fc); margin-right: auto; }
+    .hv-navlink { width: 26px; height: 5px; border-radius: var(--r-full); background: #e2e8f0; }
+    .hv-navlink.short { width: 16px; }
+    .hv-lines { display: flex; flex-direction: column; gap: 8px; }
+    .hv-line {
+      display: block; height: 9px; border-radius: var(--r-full);
+      background: linear-gradient(90deg, #0f172a, #475569);
+      opacity: 0.86;
+    }
+    .hv-line.w80 { width: 82%; }
+    .hv-line.w60 { width: 58%; }
+    .hv-line.sub { height: 6px; background: #cbd5e1; opacity: 1; }
+    .hv-line.sub.w70 { width: 70%; }
+    .hv-cta {
+      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-btn); color: #fff;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em;
+      padding: 9px 16px; border-radius: var(--r-full);
+      transition: transform var(--t-med), background var(--t-med);
+    }
+    .hv-cta::after { content: "→"; font-size: 0.75rem; opacity: 0.7; }
+    .hv-stage:hover .hv-cta { transform: translateX(3px); }
+    .hv-chart {
+      display: flex; align-items: flex-end; gap: 9px;
+      height: 80px; padding-top: 12px; border-top: 1px dashed var(--border-100);
+    }
+    .hv-chart span {
+      flex: 1; border-radius: 5px 5px 3px 3px;
+      height: calc(var(--h) * var(--grow));
+      background: linear-gradient(180deg, var(--accent), #a5b4fc);
+      transform-origin: bottom;
+      transition: height 0.7s var(--ease-out), background 0.4s;
+    }
+    .hv-chart span:nth-child(2n) { background: linear-gradient(180deg, #c7d2fe, #e0e7ff); }
+    .hv-stage:hover { --grow: 1.08; }
+    .hv-stage:hover .hv-chart span:nth-child(1) { transition-delay: 0.02s; }
+    .hv-stage:hover .hv-chart span:nth-child(2) { transition-delay: 0.06s; }
+    .hv-stage:hover .hv-chart span:nth-child(3) { transition-delay: 0.10s; }
+    .hv-stage:hover .hv-chart span:nth-child(4) { transition-delay: 0.14s; }
+    .hv-stage:hover .hv-chart span:nth-child(5) { transition-delay: 0.18s; }
+
+    .hv-chip {
+      position: absolute; z-index: 4;
+      display: flex; align-items: center; gap: 7px;
+      background: #fff; border: 1px solid var(--border-100);
+      border-radius: var(--r-full); box-shadow: var(--shadow-sm);
+      padding: 8px 14px; font-size: 0.72rem; font-weight: 700; color: var(--text-700);
+      white-space: nowrap;
+      transition: transform 0.35s var(--ease-out), box-shadow var(--t-med);
+    }
+    .hv-chip i {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0;
+    }
+    .hv-chip-1 { top: 6px; left: -34px; }
+    .hv-chip-2 { bottom: 54px; right: -26px; }
+    .hv-chip-3 { bottom: -2px; left: 22px; }
+    .hv-stage:hover .hv-chip-1 { transform: translate3d(calc(var(--mx) * 1.6), calc(var(--my) * 1.5), 70px); }
+    .hv-stage:hover .hv-chip-2 { transform: translate3d(calc(var(--mx) * -2.2), calc(var(--my) * -1.8), 90px); }
+    .hv-stage:hover .hv-chip-3 { transform: translate3d(calc(var(--mx) * 1.1), calc(var(--my) * 2.2), 55px); }
+
+    @media (max-width: 1100px) {
+      .hero-content { grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--sp-6); }
+      .hv-chip-1 { left: -12px; }
+      .hv-chip-2 { right: -10px; }
+    }
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-eyebrow, .hero-title, .hero-bottom, .hero-visual { grid-column: 1; }
+      .hero-visual { grid-row: auto; width: 100%; max-width: 320px; margin: var(--sp-6) auto 0; }
+      .hv-chip-1 { left: -6px; top: 0; }
+      .hv-chip-2 { right: -4px; }
+      .hv-chip-3 { left: 12px; bottom: 4px; }
+      .hv-body { padding: 16px 16px 18px; gap: 13px; }
+      .hv-chart { height: 74px; }
+      .hv-chart span { height: calc(var(--h) * 0.88); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hv-float { animation: none; }
+      .hv-stage { transition: none; }
+    }
+
+
     /* ── STATS STRIP ── */
     .stats-strip {
       padding: var(--sp-10) 0;
@@ -309,6 +448,64 @@
     .cta-inner p { max-width: 520px; margin: 0 auto var(--sp-6); font-size: 1.1rem; }
     .cta-actions { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); flex-wrap: wrap; }
     @media (max-width: 640px) { .cta-inner { padding: var(--sp-8) var(--sp-4); } }
+
+    /* ── CLIENT LOGOS ── */
+    .clients-section {
+      padding: var(--sp-10) 0 var(--sp-12);
+      background: var(--bg-1);
+      border-top: 1px solid var(--border-100);
+      border-bottom: 1px solid var(--border-100);
+    }
+    .clients-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-5);
+    }
+    .clients-title { font-size: clamp(1.4rem, 2.2vw, 1.9rem); margin: 0; }
+    .clients-note {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-300); margin: 0;
+    }
+    .logo-marquee {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+    }
+    .logo-track {
+      display: flex; width: max-content;
+      animation: logoScroll 44s linear infinite;
+      will-change: transform;
+    }
+    .logo-group {
+      display: flex; align-items: center; gap: var(--sp-12);
+      margin: 0; padding: 0 var(--sp-6) 0 0; list-style: none;
+    }
+    .logo-group li { flex: 0 0 auto; display: flex; align-items: center; height: 46px; }
+    .logo-group img {
+      height: auto; width: auto; max-height: 46px; max-width: 240px;
+      object-fit: contain; opacity: 0.85;
+      transition: opacity var(--t-med), transform var(--t-med);
+    }
+    .logo-group li:hover img { opacity: 1; transform: translateY(-2px); }
+    .logo-group li.logo-tall img { max-height: 56px; }
+    .logo-marquee:hover .logo-track,
+    .logo-marquee:focus-within .logo-track { animation-play-state: paused; }
+    @keyframes logoScroll {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (max-width: 768px) {
+      .clients-section { padding: var(--sp-8) 0; }
+      .logo-group { gap: var(--sp-8); padding-right: var(--sp-4); }
+      .logo-group li { height: 34px; }
+      .logo-group img { max-height: 34px; max-width: 160px; }
+      .logo-group li.logo-tall img { max-height: 44px; }
+      .logo-track { animation-duration: 34s; }
+      .clients-note { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .logo-track { animation: none; }
+      .logo-marquee { overflow-x: auto; }
+    }
   </style>
 </head>
 <body>
@@ -357,6 +554,43 @@
             <span class="line-reveal"><span class="line-inner">Into <span class="accent-word">Digital</span></span></span>
             <span class="line-reveal"><span class="line-inner">Results.</span></span>
           </h1>
+
+          <div class="hero-visual reveal d3" aria-hidden="true">
+            <div class="hv-float">
+              <div class="hv-stage" id="hvStage">
+                <div class="hv-card">
+                  <div class="hv-glow"></div>
+                  <div class="hv-bar">
+                    <span class="hv-dot"></span><span class="hv-dot"></span><span class="hv-dot"></span>
+                    <span class="hv-url">lionardy.com</span>
+                  </div>
+                  <div class="hv-body">
+                    <div class="hv-nav">
+                      <span class="hv-brand"></span>
+                      <span class="hv-navlink"></span><span class="hv-navlink"></span><span class="hv-navlink short"></span>
+                    </div>
+                    <div class="hv-lines">
+                      <span class="hv-line w80"></span>
+                      <span class="hv-line w60"></span>
+                      <span class="hv-line sub w70"></span>
+                    </div>
+                    <div class="hv-cta">Get a quote</div>
+                    <div class="hv-chart">
+                      <span style="--h:24px"></span>
+                      <span style="--h:36px"></span>
+                      <span style="--h:31px"></span>
+                      <span style="--h:46px"></span>
+                      <span style="--h:60px"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="hv-chip hv-chip-1"><i></i>SEO-ready</div>
+                <div class="hv-chip hv-chip-2"><i></i>Mobile-first</div>
+                <div class="hv-chip hv-chip-3"><i></i>Fast load</div>
+              </div>
+            </div>
+          </div>
+
           <div class="hero-bottom">
             <div class="hero-desc reveal d3">
               <p>Lionardy is a Jakarta digital studio building the website, the brand and the social channels that make a business look worth buying from. Websites, e-commerce, brand systems and social media management, run by the same small team from first sketch to launch.</p>
@@ -518,6 +752,41 @@
       </div>
     </section>
 
+    <!-- ── CLIENT LOGOS ── -->
+    <section class="clients-section" aria-labelledby="clients-title">
+      <div class="container">
+        <div class="clients-head reveal">
+          <div>
+            <div class="label-chip"><span class="dot"></span> Clients</div>
+            <h2 class="clients-title" id="clients-title">Brands we build with.</h2>
+          </div>
+          <p class="clients-note">Some of the teams we work with</p>
+        </div>
+      </div>
+      <div class="logo-marquee" role="group" aria-label="Client logos">
+        <div class="logo-track">
+          <ul class="logo-group">
+            <li><img src="img/clients/revaz.png" alt="Revaz Aluminium Systems" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/esse1998.png" alt="ESSE1998" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/vantis.png" alt="Vantis Prosperindo" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/loyal2nature.png" alt="Loyal2Nature" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/hkw.png" alt="HKW Consultant" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/bquik.png" alt="B-Quik Indonesia" loading="lazy" decoding="async"></li>
+            <li class="logo-tall"><img src="img/clients/snowandbelle.png" alt="Snow &amp; Belle" loading="lazy" decoding="async"></li>
+          </ul>
+          <ul class="logo-group" aria-hidden="true">
+            <li><img src="img/clients/revaz.png" alt="Revaz Aluminium Systems" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/esse1998.png" alt="ESSE1998" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/vantis.png" alt="Vantis Prosperindo" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/loyal2nature.png" alt="Loyal2Nature" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/hkw.png" alt="HKW Consultant" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/bquik.png" alt="B-Quik Indonesia" loading="lazy" decoding="async"></li>
+            <li class="logo-tall"><img src="img/clients/snowandbelle.png" alt="Snow &amp; Belle" loading="lazy" decoding="async"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ── TESTIMONIALS ── -->
     <section class="testimonial-section">
       <div class="container">
@@ -609,6 +878,46 @@
     </div>
   </footer>
 
+
+  <script>
+  /* Hero visual: pointer-reactive 3D tilt + parallax chips */
+  (function () {
+    var hero = document.querySelector('.hero');
+    var stage = document.getElementById('hvStage');
+    if (!hero || !stage) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+
+    function tick() {
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      stage.style.setProperty('--rx', (-cy * 9).toFixed(2) + 'deg');
+      stage.style.setProperty('--ry', (cx * 13).toFixed(2) + 'deg');
+      stage.style.setProperty('--mx', (cx * 16).toFixed(2) + 'px');
+      stage.style.setProperty('--my', (cy * 12).toFixed(2) + 'px');
+      stage.style.setProperty('--gx', (50 + cx * 34).toFixed(1) + '%');
+      stage.style.setProperty('--gy', (50 + cy * 34).toFixed(1) + '%');
+      if (Math.abs(tx - cx) > 0.0015 || Math.abs(ty - cy) > 0.0015) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = null;
+      }
+    }
+
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+
+    hero.addEventListener('pointerleave', function () {
+      tx = 0; ty = 0;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+  })();
+  </script>
   <script src="js/main.js"></script>
 </body>
 </html>
