@@ -196,7 +196,7 @@
     /* ── HERO INTERACTIVE VISUAL (stack of hanging service cards) ── */
     .hero-content {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 420px;
+      grid-template-columns: minmax(0, 1fr) 390px;
       column-gap: var(--sp-8);
       align-items: center;
     }
@@ -207,11 +207,16 @@
     .hv-stage {
       position: relative;
       perspective: 1400px;
+      transform: translateX(20px);
       padding: 0 0 28px;
       user-select: none;
       -webkit-user-select: none;
     }
-    .hv-lanyard { display: flex; flex-direction: column; align-items: center; }
+    .hv-lanyard {
+      display: flex; flex-direction: column; align-items: center;
+      transform-origin: 50% 0;
+      will-change: transform;
+    }
 
     /* strap */
     .hv-strap {
@@ -366,6 +371,7 @@
 
     @media (max-width: 1100px) {
       .hero-content { grid-template-columns: minmax(0, 1fr) 340px; column-gap: var(--sp-6); }
+      .hv-stage { transform: translateX(24px); }
       .hv-deck { height: 320px; }
       .hv-chip-1 { left: -12px; }
       .hv-chip-2 { right: -14px; }
@@ -374,6 +380,7 @@
       .hero-content { grid-template-columns: 1fr; }
       .hero-eyebrow, .hero-title, .hero-bottom, .hero-visual { grid-column: 1; }
       .hero-visual { grid-row: auto; width: 100%; max-width: 330px; margin: var(--sp-6) auto 0; }
+      .hv-stage { transform: none; }
       .hv-deck { height: 338px; }
       .hv-face { padding: 13px 14px 14px; gap: 8px; }
       .hv-face-cap { font-size: 0.66rem; }
@@ -962,6 +969,66 @@
     var animating = false, rafId = null, hovering = false, autoTimer = null;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    /* ── pendulum: the whole lanyard hangs from the ring at the top and swings ── */
+    var lanyard = stage.querySelector('.hv-lanyard');
+    var pendRaf = null;
+    var pend = {
+      ang: 0,          // current swing angle, radians
+      vel: 0,          // angular velocity, rad/s
+      pull: 0,         // angle the pointer is pulling the lanyard toward
+      prev: 0,
+      omega: 2.30,     // natural frequency -> ~2.7s period
+      damp: 1.05,      // air/friction damping
+      maxAng: 0.10,    // hard cap so nothing ever leaves the frame
+      idleAmp: 0,      // resting sway amplitude
+      idlePhase: 0,
+      last: 0
+    };
+
+    function maxSwing() {
+      if (window.innerWidth < 900) return 0.055;   // stacked layout: keep clear of the screen edge
+      if (window.innerWidth < 1101) return 0.075;  // narrow two-column layout
+      return 0.10;                                 // wide: enough room to swing properly
+    }
+
+    function paintSwing() {
+      if (!lanyard) return;
+      var sway = reduce ? 0 : pend.idleAmp * Math.sin(pend.idlePhase);
+      lanyard.style.transform = 'rotate(' + ((pend.ang + sway) * 57.29578).toFixed(3) + 'deg)';
+    }
+
+    function tickPendulum(t) {
+      if (!pend.last) pend.last = t;
+      var dt = Math.min(0.045, Math.max(0.001, (t - pend.last) / 1000));
+      pend.last = t;
+      pend.maxAng = maxSwing();
+
+      if (dragging) {
+        // the hand carries the lanyard: angle follows the pointer, velocity is measured
+        var k = Math.min(1, dt * 18);
+        pend.prev = pend.ang;
+        pend.ang += (pend.pull - pend.ang) * k;
+        pend.vel = (pend.ang - pend.prev) / dt;
+        pend.idleAmp += (0 - pend.idleAmp) * Math.min(1, dt * 10);
+      } else {
+        // gravity pulls back toward centre, damping bleeds the energy off
+        var acc = -pend.omega * pend.omega * Math.sin(pend.ang) - pend.damp * pend.vel;
+        pend.vel += acc * dt;
+        pend.ang += pend.vel * dt;
+        if (pend.ang > pend.maxAng) { pend.ang = pend.maxAng; pend.vel *= -0.35; }
+        if (pend.ang < -pend.maxAng) { pend.ang = -pend.maxAng; pend.vel *= -0.35; }
+
+        // once it has nearly stopped, settle into a slow, quiet sway
+        var settled = Math.abs(pend.ang) < 0.014 && Math.abs(pend.vel) < 0.10;
+        pend.idleAmp += ((settled ? 0.011 : 0) - pend.idleAmp) * Math.min(1, dt * 2);
+        pend.idlePhase += dt * 1.05;
+        if (settled) { pend.ang *= 0.9; pend.vel *= 0.9; }
+      }
+
+      paintSwing();
+      pendRaf = requestAnimationFrame(tickPendulum);
+    }
+
     function wrap(d) {
       d = d % N;
       if (d > N / 2) d -= N;
@@ -1006,6 +1073,7 @@
     function advance(dir) {
       if (animating || dragging) return;
       animateTo(Math.round(pos) + dir, reduce ? 0 : 620);
+      if (!reduce) pend.vel = Math.max(-2.6, Math.min(2.6, pend.vel + dir * 0.5));
       schedule();
     }
 
@@ -1027,6 +1095,7 @@
       dragging = true; moved = 0;
       startX = e.clientX; startPos = pos;
       lastX = e.clientX; lastT = Date.now(); vel = 0;
+      pend.pull = pend.ang;
       deck.classList.add('is-dragging');
       try { deck.setPointerCapture(e.pointerId); } catch (err) {}
     });
@@ -1037,6 +1106,8 @@
       moved = Math.max(moved, Math.abs(dx));
       pos = startPos - dx / 180;
       layout();
+      var cap = pend.maxAng;
+      pend.pull = Math.max(-cap, Math.min(cap, -dx / (window.innerWidth < 900 ? 150 : 240)));
       var now = Date.now();
       if (now - lastT > 12) { vel = (e.clientX - lastX) / (now - lastT); lastX = e.clientX; lastT = now; }
     });
@@ -1046,6 +1117,8 @@
       dragging = false;
       deck.classList.remove('is-dragging');
       if (moved < 6) { advance(1); return; }
+      // let the swing carry the momentum the hand just gave it
+      pend.vel = Math.max(-4.5, Math.min(4.5, pend.vel));
       var projected = pos - vel * 0.45;
       animateTo(Math.round(projected), reduce ? 0 : 520);
       schedule();
@@ -1056,6 +1129,12 @@
 
     layout();
     schedule();
+    if (!reduce && lanyard) {
+      // let it swing a little as it lands, so it reads as hanging straight away
+      pend.ang = 0.05; pend.vel = -0.22;
+      paintSwing();
+      pendRaf = requestAnimationFrame(tickPendulum);
+    }
     window.addEventListener('resize', layout, { passive: true });
   })();
   </script>
