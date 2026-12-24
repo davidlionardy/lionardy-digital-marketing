@@ -476,14 +476,13 @@
       display: flex; align-items: center; gap: var(--sp-12);
       margin: 0; padding: 0 var(--sp-6) 0 0; list-style: none;
     }
-    .logo-group li { flex: 0 0 auto; display: flex; align-items: center; height: 46px; }
+    .logo-group li { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 56px; }
     .logo-group img {
-      height: auto; width: auto; max-height: 46px; max-width: 240px;
+      height: 56px; width: auto; max-height: 56px; max-width: 260px;
       object-fit: contain; opacity: 0.85;
       transition: opacity var(--t-med), transform var(--t-med);
     }
     .logo-group li:hover img { opacity: 1; transform: translateY(-2px); }
-    .logo-group li.logo-tall img { max-height: 56px; }
     .logo-marquee:hover .logo-track,
     .logo-marquee:focus-within .logo-track { animation-play-state: paused; }
     @keyframes logoScroll {
@@ -493,9 +492,8 @@
     @media (max-width: 768px) {
       .clients-section { padding: var(--sp-8) 0; }
       .logo-group { gap: var(--sp-8); padding-right: var(--sp-4); }
-      .logo-group li { height: 34px; }
-      .logo-group img { max-height: 34px; max-width: 160px; }
-      .logo-group li.logo-tall img { max-height: 44px; }
+      .logo-group li { height: 40px; }
+      .logo-group img { height: 40px; max-height: 40px; max-width: 170px; }
       .logo-track { animation-duration: 34s; }
       .clients-note { display: none; }
     }
@@ -769,7 +767,7 @@
             <li><img src="img/clients/loyal2nature.png" alt="Loyal2Nature" loading="lazy" decoding="async"></li>
             <li><img src="img/clients/hkw.png" alt="HKW Consultant" loading="lazy" decoding="async"></li>
             <li><img src="img/clients/bquik.png" alt="B-Quik Indonesia" loading="lazy" decoding="async"></li>
-            <li class="logo-tall"><img src="img/clients/snowandbelle.png" alt="Snow &amp; Belle" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/snowandbelle.png" alt="Snow &amp; Belle" loading="lazy" decoding="async"></li>
           </ul>
           <ul class="logo-group" aria-hidden="true">
             <li><img src="img/clients/revaz.png" alt="Revaz Aluminium Systems" loading="lazy" decoding="async"></li>
@@ -778,7 +776,7 @@
             <li><img src="img/clients/loyal2nature.png" alt="Loyal2Nature" loading="lazy" decoding="async"></li>
             <li><img src="img/clients/hkw.png" alt="HKW Consultant" loading="lazy" decoding="async"></li>
             <li><img src="img/clients/bquik.png" alt="B-Quik Indonesia" loading="lazy" decoding="async"></li>
-            <li class="logo-tall"><img src="img/clients/snowandbelle.png" alt="Snow &amp; Belle" loading="lazy" decoding="async"></li>
+            <li><img src="img/clients/snowandbelle.png" alt="Snow &amp; Belle" loading="lazy" decoding="async"></li>
           </ul>
         </div>
       </div>
