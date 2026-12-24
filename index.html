@@ -193,7 +193,7 @@
       .hero-scroll { display: none; }
     }
 
-    /* ── HERO INTERACTIVE VISUAL (lanyard service card) ── */
+    /* ── HERO INTERACTIVE VISUAL (stack of hanging service cards) ── */
     .hero-content {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 420px;
@@ -206,8 +206,8 @@
 
     .hv-stage {
       position: relative;
-      perspective: 1300px;
-      padding: 0 0 26px;
+      perspective: 1400px;
+      padding: 0 0 28px;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -215,7 +215,7 @@
 
     /* strap */
     .hv-strap {
-      width: 30px; height: 86px; flex-shrink: 0;
+      width: 30px; height: 78px; flex-shrink: 0;
       border-radius: 3px 3px 5px 5px;
       background: linear-gradient(180deg, #c7d2fe 0%, #818cf8 45%, #6366f1 100%);
       box-shadow: inset -7px 0 12px rgba(15, 23, 42, 0.10), inset 6px 0 10px rgba(255, 255, 255, 0.35);
@@ -233,35 +233,21 @@
       background: rgba(255, 255, 255, 0.32); border-radius: 3px;
     }
     .hv-clip {
-      width: 46px; height: 13px; margin-top: -5px; z-index: 2; flex-shrink: 0;
+      width: 46px; height: 13px; margin-top: -5px; z-index: 30; flex-shrink: 0;
       border-radius: 4px;
       background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 55%, #94a3b8 100%);
       box-shadow: var(--shadow-sm);
     }
 
-    /* hanging assembly */
-    .hv-hang {
-      width: 100%;
-      display: flex; flex-direction: column; align-items: center;
-      transform-origin: 50% 0;
-      transform: rotate(var(--swing, 0deg));
-      transition: transform 0.75s cubic-bezier(0.2, 1.5, 0.35, 1);
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-    .hv-hang.is-dragging { transition: none; }
-
-    .hv-card3d {
+    /* deck of hanging cards */
+    .hv-deck {
       position: relative;
-      width: 100%; height: 322px;
-      margin-top: 10px;
-      transform-style: preserve-3d;
-      transform: rotateY(var(--yaw, 0deg));
-      transition: transform 0.85s cubic-bezier(0.45, 0.05, 0.25, 1);
+      width: 100%; height: 352px;
+      margin-top: 12px;
       cursor: grab;
       touch-action: pan-y;
     }
-    .hv-card3d.is-dragging { transition: none; cursor: grabbing; }
+    .hv-deck.is-dragging { cursor: grabbing; }
 
     .hv-face {
       position: absolute; inset: 0;
@@ -271,11 +257,14 @@
       background: #ffffff;
       border: 1px solid var(--border-100);
       box-shadow: var(--shadow-lg);
-      backface-visibility: hidden;
       overflow: hidden;
+      transform-origin: 50% 0;
+      transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
     }
-    .hv-face.front { transform: translateZ(0.8px); }
-    .hv-face.back { transform: rotateY(180deg) translateZ(0.8px); }
+    .hv-deck.is-dragging .hv-face { transition: none; }
+    .hv-face.is-front { box-shadow: var(--shadow-xl); }
     .hv-face::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
       background: radial-gradient(220px circle at 78% 14%, rgba(99,102,241,0.10), rgba(99,102,241,0) 72%);
@@ -364,20 +353,20 @@
     .hv-mark.square i { border-radius: 2px; background: linear-gradient(135deg, #c7d2fe, #e0e7ff); }
 
     /* chips + hint */
-    .hv-chip { position: absolute; z-index: 4; display: flex; align-items: center; gap: 6px;
+    .hv-chip { position: absolute; z-index: 40; display: flex; align-items: center; gap: 6px;
       background: #fff; border: 1px solid var(--border-100); border-radius: var(--r-full);
       box-shadow: var(--shadow-sm); padding: 7px 13px; font-size: 0.68rem; font-weight: 700;
       color: var(--text-700); white-space: nowrap; pointer-events: none; }
     .hv-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-    .hv-chip-1 { top: 18px; left: -22px; }
-    .hv-chip-2 { bottom: 22px; right: -24px; }
-    .hv-chip-3 { bottom: -16px; left: 42px; }
-    .hv-hint { position: absolute; bottom: 2px; right: 2px; font-size: 0.58rem; font-weight: 700;
+    .hv-chip-1 { top: 16px; left: -22px; }
+    .hv-chip-2 { bottom: 24px; right: -24px; }
+    .hv-chip-3 { bottom: -14px; left: 42px; }
+    .hv-hint { position: absolute; bottom: -2px; right: 2px; font-size: 0.58rem; font-weight: 700;
       letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-300); pointer-events: none; }
 
     @media (max-width: 1100px) {
       .hero-content { grid-template-columns: minmax(0, 1fr) 340px; column-gap: var(--sp-6); }
-      .hv-card3d { height: 310px; }
+      .hv-deck { height: 320px; }
       .hv-chip-1 { left: -12px; }
       .hv-chip-2 { right: -14px; }
     }
@@ -385,18 +374,17 @@
       .hero-content { grid-template-columns: 1fr; }
       .hero-eyebrow, .hero-title, .hero-bottom, .hero-visual { grid-column: 1; }
       .hero-visual { grid-row: auto; width: 100%; max-width: 330px; margin: var(--sp-6) auto 0; }
-      .hv-card3d { height: 334px; }
+      .hv-deck { height: 338px; }
       .hv-face { padding: 13px 14px 14px; gap: 8px; }
       .hv-face-cap { font-size: 0.66rem; }
       .hv-chart { height: 46px; }
-      .hv-chip-1 { left: -10px; top: 8px; }
+      .hv-chip-1 { left: -10px; top: 10px; }
       .hv-chip-2 { display: none; }
       .hv-chip-3 { left: 26px; bottom: -16px; }
-      .hv-hint { bottom: -14px; right: 0; }
+      .hv-hint { bottom: -18px; right: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hv-hang { transition: none; }
-      .hv-card3d { transition: none; }
+      .hv-face { transition: none; }
       .hv-term i { animation: none; }
     }
 
@@ -622,14 +610,9 @@
           <div class="hero-visual reveal d3" aria-hidden="true">
             <div class="hv-stage" id="hvStage">
               <div class="hv-lanyard">
-                <div class="hv-hang" id="hvHang">
-                  <div class="hv-strap"></div>
-                  <div class="hv-clip"></div>
-                  <div class="hv-card3d" id="hvCard">
-                    <div class="hv-face front" id="hvFaceA"></div>
-                    <div class="hv-face back" id="hvFaceB"></div>
-                  </div>
-                </div>
+                <div class="hv-strap"></div>
+                <div class="hv-clip"></div>
+                <div class="hv-deck" id="hvDeck"></div>
               </div>
               <div class="hv-chip hv-chip-1"><i></i>SEO-ready</div>
               <div class="hv-chip hv-chip-2"><i></i>Mobile-first</div>
@@ -924,14 +907,11 @@
 
 
   <script>
-  /* Hero visual: hanging lanyard card you can drag, spin and click through */
+  /* Hero visual: a stack of service cards hanging on a lanyard, spun by drag or click */
   (function () {
     var stage = document.getElementById('hvStage');
-    var hang = document.getElementById('hvHang');
-    var card = document.getElementById('hvCard');
-    var faceA = document.getElementById('hvFaceA');
-    var faceB = document.getElementById('hvFaceB');
-    if (!stage || !card || !faceA || !faceB) return;
+    var deck = document.getElementById('hvDeck');
+    if (!stage || !deck) return;
 
     var SERVICES = [
       { tag: 'Web development', cap: 'Fast, mobile-first sites that turn visits into enquiries.', kind: 'web' },
@@ -965,130 +945,118 @@
              '<div class="hv-marks"><span class="hv-mark"><i></i></span><span class="hv-mark circle"><i></i></span><span class="hv-mark square"><i></i></span></div>'
     };
 
-    function render(el, i) {
-      var s = SERVICES[i];
+    var cards = SERVICES.map(function (svc, i) {
+      var el = document.createElement('div');
+      el.className = 'hv-face';
       el.innerHTML =
-        '<div class="hv-face-head"><span class="hv-pill">' + s.tag + '</span><span class="hv-idx">0' + (i + 1) + '</span></div>' +
-        '<div class="hv-face-body">' + VISUAL[s.kind] + '</div>' +
-        '<p class="hv-face-cap">' + s.cap + '</p>';
-    }
+        '<div class="hv-face-head"><span class="hv-pill">' + svc.tag + '</span><span class="hv-idx">0' + (i + 1) + '</span></div>' +
+        '<div class="hv-face-body">' + VISUAL[svc.kind] + '</div>' +
+        '<p class="hv-face-cap">' + svc.cap + '</p>';
+      deck.appendChild(el);
+      return el;
+    });
 
-    var idx = 0, yaw = 0, animating = false, dragging = false;
-    var startX = 0, startYaw = 0, moved = 0, lastX = 0, lastT = 0, velocity = 0;
-    var autoTimer = null, hovering = false;
+    var N = cards.length;
+    var pos = 0;             // continuous position in card units
+    var dragging = false, startX = 0, startPos = 0, moved = 0, lastX = 0, lastT = 0, vel = 0;
+    var animating = false, rafId = null, hovering = false, autoTimer = null;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function paint() {
-      card.style.setProperty('--yaw', yaw.toFixed(2) + 'deg');
+    function wrap(d) {
+      d = d % N;
+      if (d > N / 2) d -= N;
+      if (d < -N / 2) d += N;
+      return d;
     }
 
-    function show(i) {
-      idx = ((i % SERVICES.length) + SERVICES.length) % SERVICES.length;
-      render(faceA, idx);
-      render(faceB, (idx + 1) % SERVICES.length);
+    function layout() {
+      for (var i = 0; i < N; i++) {
+        var d = wrap(i - pos);
+        var abs = Math.abs(d);
+        var small = window.innerWidth < 900;
+        var x = d * (small ? 14 : 38);
+        var y = abs * (small ? 24 : 28);
+        var rot = d * 2.6;
+        var sc = Math.max(0.7, 1 - abs * 0.055);
+        var op = 1;
+        var el = cards[i];
+        el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+        el.style.opacity = op.toFixed(3);
+        el.style.zIndex = String(20 - Math.round(abs * 3));
+        el.classList.toggle('is-front', abs < 0.5);
+      }
     }
 
-    var pendingDir = 1, settleTimer = null;
-
-    function complete() {
-      if (!animating) return;
-      animating = false;
-      clearTimeout(settleTimer);
-      card.style.transition = 'none';
-      yaw = 0;
-      paint();
-      show(idx + pendingDir);
-      // force reflow before re-enabling the transition
-      void card.offsetWidth;
-      card.style.transition = '';
-    }
-
-    function settle(dir) {
-      if (animating) return;
+    function animateTo(target, ms) {
+      if (reduce || !ms) { pos = target; layout(); return; }
       animating = true;
-      pendingDir = dir;
-      yaw = dir * 180;
-      paint();
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(complete, 1000);
+      var from = pos, start = performance.now();
+      cancelAnimationFrame(rafId);
+      function step(t) {
+        var k = Math.min(1, (t - start) / ms);
+        var e = 1 - Math.pow(1 - k, 3);
+        pos = from + (target - from) * e;
+        layout();
+        if (k < 1) { rafId = requestAnimationFrame(step); }
+        else { pos = target; layout(); animating = false; }
+      }
+      rafId = requestAnimationFrame(step);
     }
-
-    card.addEventListener('transitionend', function (e) {
-      if (e.propertyName !== 'transform') return;
-      complete();
-    });
 
     function advance(dir) {
       if (animating || dragging) return;
-      if (reduce) { show(idx + dir); return; }
-      settle(dir);
+      animateTo(Math.round(pos) + dir, reduce ? 0 : 620);
+      schedule();
     }
 
     function schedule() {
       clearTimeout(autoTimer);
       if (reduce) return;
       autoTimer = setTimeout(function () {
-        if (!dragging && !hovering && !animating) { advance(1); schedule(); }
-        else { schedule(); }
+        if (!dragging && !hovering && !animating) { animateTo(Math.round(pos) + 1, 620); }
+        schedule();
       }, 4800);
     }
 
     stage.addEventListener('pointerenter', function () { hovering = true; });
     stage.addEventListener('pointerleave', function () { hovering = false; });
 
-    card.addEventListener('pointerdown', function (e) {
+    deck.addEventListener('pointerdown', function (e) {
       if (e.button !== undefined && e.button !== 0) return;
       if (animating) return;
       dragging = true; moved = 0;
-      startX = e.clientX; startYaw = yaw;
-      lastX = e.clientX; lastT = Date.now(); velocity = 0;
-      card.classList.add('is-dragging');
-      hang.classList.add('is-dragging');
-      try { card.setPointerCapture(e.pointerId); } catch (err) {}
+      startX = e.clientX; startPos = pos;
+      lastX = e.clientX; lastT = Date.now(); vel = 0;
+      deck.classList.add('is-dragging');
+      try { deck.setPointerCapture(e.pointerId); } catch (err) {}
     });
 
-    card.addEventListener('pointermove', function (e) {
+    deck.addEventListener('pointermove', function (e) {
       if (!dragging) return;
       var dx = e.clientX - startX;
       moved = Math.max(moved, Math.abs(dx));
-      yaw = startYaw + dx * 0.55;
-      paint();
-      var swing = Math.max(-18, Math.min(18, dx * 0.085));
-      hang.style.setProperty('--swing', swing.toFixed(2) + 'deg');
+      pos = startPos - dx / 180;
+      layout();
       var now = Date.now();
-      if (now - lastT > 12) {
-        velocity = (e.clientX - lastX) / (now - lastT);
-        lastX = e.clientX; lastT = now;
-      }
+      if (now - lastT > 12) { vel = (e.clientX - lastX) / (now - lastT); lastX = e.clientX; lastT = now; }
     });
 
-    function endDrag(e) {
+    function endDrag() {
       if (!dragging) return;
       dragging = false;
-      card.classList.remove('is-dragging');
-      hang.classList.remove('is-dragging');
-      hang.style.setProperty('--swing', '0deg');
-      if (moved < 6) {
-        card.style.transition = 'none'; yaw = 0; paint();
-        void card.offsetWidth; card.style.transition = '';
-        advance(1);
-        schedule();
-        return;
-      }
-      var projected = yaw + velocity * 90;
-      void card.offsetWidth;
-      if (projected > 90) settle(1);
-      else if (projected < -90) settle(-1);
-      else { yaw = 0; paint(); }
+      deck.classList.remove('is-dragging');
+      if (moved < 6) { advance(1); return; }
+      var projected = pos - vel * 0.45;
+      animateTo(Math.round(projected), reduce ? 0 : 520);
       schedule();
     }
 
-    card.addEventListener('pointerup', endDrag);
-    card.addEventListener('pointercancel', endDrag);
+    deck.addEventListener('pointerup', endDrag);
+    deck.addEventListener('pointercancel', endDrag);
 
-    show(0);
-    paint();
+    layout();
     schedule();
+    window.addEventListener('resize', layout, { passive: true });
   })();
   </script>
   <script src="js/main.js"></script>
